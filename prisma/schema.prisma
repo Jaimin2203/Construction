@@ -1,0 +1,256 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  SUPER_ADMIN
+  EDITOR
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum InquiryStatus {
+  NEW
+  CONTACTED
+  IN_PROGRESS
+  CONVERTED
+  CLOSED
+}
+
+enum ProjectStatus {
+  PLANNING
+  ONGOING
+  COMPLETED
+}
+
+model AdminUser {
+  id           String     @id @default(cuid())
+  name         String
+  email        String     @unique
+  passwordHash String
+  role         Role       @default(EDITOR)
+  isActive     Boolean    @default(true)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  notes        InquiryNote[]
+  auditLogs    AuditLog[]
+}
+
+model SiteSettings {
+  id             String   @id @default("default")
+  companyName    String
+  tagline        String?
+  phone          String?
+  whatsapp       String?
+  email          String?
+  address        String?
+  businessHours  String?
+  logoUrl        String?
+  faviconUrl     String?
+  mapEmbedUrl    String?
+  socialLinks    Json?
+  serviceAreas   String[]
+  updatedAt      DateTime @updatedAt
+}
+
+model ServiceCategory {
+  id        String    @id @default(cuid())
+  name      String
+  slug      String    @unique
+  services  Service[]
+  createdAt DateTime  @default(now())
+}
+
+model Service {
+  id          String          @id @default(cuid())
+  title       String
+  slug        String          @unique
+  eyebrow     String?
+  excerpt     String
+  content     String
+  benefits    Json?
+  process     Json?
+  imageUrl    String?
+  imageAlt    String?
+  status      PublishStatus   @default(DRAFT)
+  featured    Boolean         @default(false)
+  categoryId  String?
+  category    ServiceCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  faqs        FAQ[]
+  seo         SEOSettings?
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  @@index([status, featured])
+}
+
+model Project {
+  id          String        @id @default(cuid())
+  title       String
+  slug        String        @unique
+  excerpt     String
+  description String
+  location    String?
+  type        String?
+  area        String?
+  status      ProjectStatus @default(PLANNING)
+  featured    Boolean       @default(false)
+  published   Boolean       @default(false)
+  coverUrl    String?
+  coverAlt    String?
+  images      ProjectImage[]
+  seo         SEOSettings?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  @@index([published, featured])
+}
+
+model ProjectImage {
+  id        String  @id @default(cuid())
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  url       String
+  publicId  String?
+  alt       String
+  caption   String?
+  sortOrder Int     @default(0)
+  isBefore  Boolean @default(false)
+  isAfter   Boolean @default(false)
+}
+
+model Media {
+  id        String   @id @default(cuid())
+  url       String
+  publicId  String   @unique
+  alt       String
+  width     Int?
+  height    Int?
+  mimeType  String?
+  bytes     Int?
+  createdAt DateTime @default(now())
+}
+
+model Inquiry {
+  id               String        @id @default(cuid())
+  fullName         String
+  mobile           String
+  email            String?
+  location         String
+  service          String
+  projectType      String
+  budget           String?
+  constructionArea String?
+  expectedStart    DateTime?
+  message          String?
+  consent          Boolean
+  status           InquiryStatus @default(NEW)
+  source           String?       @default("website")
+  ipHash           String?
+  notes            InquiryNote[]
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  @@index([status, createdAt])
+  @@index([mobile])
+}
+
+model InquiryNote {
+  id        String    @id @default(cuid())
+  body      String
+  inquiryId String
+  inquiry   Inquiry   @relation(fields: [inquiryId], references: [id], onDelete: Cascade)
+  authorId  String
+  author    AdminUser @relation(fields: [authorId], references: [id])
+  createdAt DateTime  @default(now())
+}
+
+model Testimonial {
+  id         String        @id @default(cuid())
+  name       String
+  role       String?
+  quote      String
+  imageUrl   String?
+  sortOrder  Int           @default(0)
+  status     PublishStatus @default(DRAFT)
+  createdAt  DateTime      @default(now())
+}
+
+model BlogCategory {
+  id    String     @id @default(cuid())
+  name  String
+  slug  String     @unique
+  posts BlogPost[]
+}
+
+model BlogPost {
+  id             String        @id @default(cuid())
+  title          String
+  slug           String        @unique
+  excerpt        String
+  content        String
+  featuredImage  String?
+  imageAlt       String?
+  tags           String[]
+  status         PublishStatus @default(DRAFT)
+  publishedAt    DateTime?
+  categoryId     String?
+  category       BlogCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  seo            SEOSettings?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  @@index([status, publishedAt])
+}
+
+model FAQ {
+  id        String   @id @default(cuid())
+  question  String
+  answer    String
+  sortOrder Int      @default(0)
+  serviceId String?
+  service   Service? @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+}
+
+model SEOSettings {
+  id          String    @id @default(cuid())
+  title       String
+  description String
+  canonical   String?
+  ogTitle     String?
+  ogDescription String?
+  ogImage     String?
+  noIndex     Boolean   @default(false)
+  serviceId   String?   @unique
+  service     Service?  @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  projectId   String?   @unique
+  project     Project?  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  blogPostId  String?   @unique
+  blogPost    BlogPost? @relation(fields: [blogPostId], references: [id], onDelete: Cascade)
+}
+
+model Redirect {
+  id          String   @id @default(cuid())
+  source      String   @unique
+  destination String
+  permanent   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model AuditLog {
+  id        String     @id @default(cuid())
+  action    String
+  entity    String
+  entityId  String?
+  metadata  Json?
+  userId    String?
+  user      AdminUser? @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt DateTime   @default(now())
+  @@index([createdAt])
+}
+

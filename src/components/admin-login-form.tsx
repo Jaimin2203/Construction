@@ -1,0 +1,6 @@
+"use client";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { LockKeyhole, LoaderCircle } from "lucide-react";
+export function AdminLoginForm(){const router=useRouter();const[loading,setLoading]=useState(false);const[message,setMessage]=useState("");async function submit(e:React.FormEvent<HTMLFormElement>){e.preventDefault();setLoading(true);setMessage("");const form=new FormData(e.currentTarget);const response=await fetch("/api/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:form.get("email"),password:form.get("password")})});const data=await response.json();setLoading(false);if(!response.ok)return setMessage(data.message);router.push("/admin");router.refresh()}return <form onSubmit={submit} className="mt-8 grid gap-4"><label className="form-field"><span>Email</span><input name="email" type="email" required autoComplete="username"/></label><label className="form-field"><span>Password</span><input name="password" type="password" required autoComplete="current-password"/></label><button disabled={loading} className="button button-primary mt-2">{loading?<LoaderCircle className="animate-spin"/>:<LockKeyhole size={18}/>}Secure login</button>{message&&<p className="text-sm font-semibold text-red-600">{message}</p>}</form>}
+

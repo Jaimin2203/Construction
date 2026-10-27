@@ -1,0 +1,4 @@
+import type { MetadataRoute } from "next";
+import { posts, projects, services } from "@/lib/content";
+export default function sitemap():MetadataRoute.Sitemap{const base=process.env.NEXT_PUBLIC_SITE_URL??"http://localhost:3000";const lastModified="2026-10-27";const staticRoutes=["","/about","/services","/projects","/blog","/contact"].map(path=>({url:`${base}${path}`,lastModified,changeFrequency:"weekly" as const,priority:path===""?1:.8}));return[...staticRoutes,...services.map(s=>({url:`${base}/services/${s.slug}`,lastModified,changeFrequency:"monthly" as const,priority:.8})),...projects.map(p=>({url:`${base}/projects/${p.slug}`,lastModified,changeFrequency:"monthly" as const,priority:.7})),...posts.map(p=>({url:`${base}/blog/${p.slug}`,lastModified,changeFrequency:"monthly" as const,priority:.6}))]}
+

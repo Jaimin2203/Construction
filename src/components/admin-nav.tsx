@@ -1,0 +1,5 @@
+import Link from "next/link";
+import { BarChart3, BriefcaseBusiness, FileText, FolderKanban, Images, Inbox, Search, Settings } from "lucide-react";
+const nav=[[BarChart3,"Overview","/admin"],[Inbox,"Inquiries","/admin/inquiries"],[BriefcaseBusiness,"Services","/admin/services"],[FolderKanban,"Projects","/admin/projects"],[FileText,"Blog","/admin/blog"],[Images,"Media","/admin/media"],[Search,"SEO","/admin/seo"],[Settings,"Settings","/admin/settings"]] as const;
+export function AdminNav(){return <aside className="bg-zinc-950 p-6 text-white lg:min-h-[700px]"><p className="text-xs font-bold uppercase tracking-[.2em] text-amber-400">Admin workspace</p><nav className="mt-7 grid gap-1">{nav.map(([Icon,label,href])=><Link key={href} href={href} className="flex items-center gap-3 px-3 py-3 text-sm text-zinc-300 hover:bg-white/10 hover:text-white"><Icon size={18}/>{label}</Link>)}</nav><form action="/api/auth/logout" method="post"><button className="mt-8 text-sm font-bold text-zinc-400">Sign out →</button></form></aside>}
+

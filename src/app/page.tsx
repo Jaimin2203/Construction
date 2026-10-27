@@ -1,69 +1,45 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Check, CircleCheck, HardHat, Quote, ShieldCheck } from "lucide-react";
+import { Reveal } from "@/components/reveal";
+import { SectionHeading } from "@/components/section-heading";
+import { InquiryForm } from "@/components/inquiry-form";
+import { faqs, posts, process, projects, services } from "@/lib/content";
 
 export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+  return <>
+    <section className="relative min-h-[760px] overflow-hidden bg-zinc-950 text-white">
+      <Image src="/images/hero-construction.png" alt="Contemporary villa construction in Ahmedabad" fill priority className="object-cover object-center" sizes="100vw"/>
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(9,9,11,.92)_0%,rgba(9,9,11,.68)_36%,rgba(9,9,11,.12)_74%)]"/>
+      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-zinc-950/60 to-transparent"/>
+      <div className="shell relative flex min-h-[760px] items-center pt-24"><div className="max-w-3xl py-20">
+        <Reveal><p className="mb-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[.24em] text-amber-400"><span className="h-px w-10 bg-amber-400"/>Built with intent</p></Reveal>
+        <Reveal delay={.08}><h1 className="font-serif text-[clamp(3.5rem,8vw,7.3rem)] font-medium leading-[.91] tracking-[-.065em]">Spaces that<br/><em className="text-amber-400">stand the test</em><br/>of time.</h1></Reveal>
+        <Reveal delay={.16}><p className="mt-7 max-w-xl text-base leading-7 text-zinc-200 md:text-lg">From first sketch to final handover, one accountable team turns ambitious ideas into precise, enduring spaces.</p></Reveal>
+        <Reveal delay={.24} className="mt-8 flex flex-wrap gap-3"><Link href="/contact#quote" className="button button-primary">Get a free quote <ArrowRight size={18}/></Link><Link href="/services" className="button button-secondary">Explore services</Link></Reveal>
+        <div className="mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/20 pt-6 text-xs font-semibold text-zinc-300"><span className="flex gap-2"><Check size={15} className="text-amber-400"/>Detailed scope</span><span className="flex gap-2"><Check size={15} className="text-amber-400"/>Milestone updates</span><span className="flex gap-2"><Check size={15} className="text-amber-400"/>Quality checkpoints</span></div>
+      </div></div>
+    </section>
+
+    <section className="bg-zinc-950 pb-10 text-white"><div className="shell grid border-y border-white/10 sm:grid-cols-2 lg:grid-cols-4">{[["15+","Years of combined expertise"],["One","Accountable project team"],["100%","Documented specifications"],["5","Ahmedabad service zones"]].map(([value,label])=><div key={label} className="border-white/10 px-6 py-7 sm:border-r"><strong className="font-serif text-4xl font-normal text-amber-400">{value}</strong><p className="mt-2 text-xs uppercase tracking-[.14em] text-zinc-400">{label}</p></div>)}</div></section>
+
+    <section className="py-24 md:py-32"><div className="shell grid gap-14 lg:grid-cols-[.9fr_1.1fr] lg:items-end"><Reveal><SectionHeading eyebrow="Built around accountability" title="Construction should feel clear—not chaotic."/></Reveal><Reveal delay={.08}><p className="text-lg leading-8 text-zinc-600">Aarambh Buildworks is a placeholder identity for a modern Ahmedabad construction practice. The operating idea is simple: thoughtful planning, visible decisions and one team responsible for the result.</p><div className="mt-8 grid gap-4 sm:grid-cols-2">{["Defined scope before work begins","Material choices documented","Regular site progress reporting","Clear change-control process"].map(x=><p key={x} className="flex items-start gap-3 text-sm font-semibold"><CircleCheck className="mt-.5 text-amber-500" size={20}/>{x}</p>)}</div></Reveal></div></section>
+
+    <section className="bg-[#f5f3ee] py-24 md:py-32"><div className="shell"><Reveal><SectionHeading eyebrow="Complete construction services" title="One partner. Every stage." copy="Choose a complete turnkey scope or engage us for a specialist package. Each service has a clear process, deliverables and quality plan."/></Reveal><div className="mt-14 grid gap-px bg-zinc-300 md:grid-cols-2 lg:grid-cols-4">{services.map((service,index)=><Reveal key={service.slug} delay={(index%4)*.05} className="bg-[#f5f3ee]"><Link href={`/services/${service.slug}`} className="group block min-h-64 p-7 transition hover:bg-zinc-950 hover:text-white"><service.icon className="text-amber-500" strokeWidth={1.5} size={34}/><p className="mt-10 text-[10px] font-bold uppercase tracking-[.2em] text-zinc-500">{service.category}</p><h3 className="mt-2 font-serif text-2xl">{service.title}</h3><p className="mt-3 text-sm leading-6 text-zinc-500 group-hover:text-zinc-400">{service.short}</p><ArrowRight className="mt-6 transition group-hover:translate-x-2 group-hover:text-amber-400" size={19}/></Link></Reveal>)}</div></div></section>
+
+    <section className="py-24 md:py-32"><div className="shell"><div className="flex flex-col justify-between gap-6 md:flex-row md:items-end"><SectionHeading eyebrow="Selected work" title="Built to belong." copy="Illustrative portfolio entries ready to be replaced with your real project photography and details."/><Link href="/projects" className="button border border-zinc-300">View all projects <ArrowRight size={17}/></Link></div><div className="mt-12 grid gap-5 lg:grid-cols-3">{projects.map((p,i)=><Reveal key={p.slug} delay={i*.08}><Link href={`/projects/${p.slug}`} className="group relative block aspect-[4/5] overflow-hidden bg-zinc-900"><Image src={p.image} alt={p.title} fill className="object-cover transition duration-700 group-hover:scale-105" sizes="(max-width:1024px) 100vw, 33vw"/><div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent"/><div className="absolute inset-x-0 bottom-0 p-7 text-white"><p className="text-[10px] uppercase tracking-[.18em] text-amber-400">{p.category} · {p.location}</p><h3 className="mt-2 font-serif text-3xl">{p.title}</h3><p className="mt-3 text-sm text-zinc-300">{p.area} · {p.status}</p></div></Link></Reveal>)}</div></div></section>
+
+    <section className="overflow-hidden bg-zinc-950 py-24 text-white md:py-32"><div className="shell grid gap-16 lg:grid-cols-[.8fr_1.2fr]"><div><SectionHeading light eyebrow="How we work" title="A process you can see." copy="Every phase ends with a visible decision, documented output or measurable checkpoint."/><div className="mt-10 flex gap-4 rounded-sm border border-amber-400/30 bg-amber-400/10 p-5"><HardHat className="shrink-0 text-amber-400"/><p className="text-sm leading-6 text-zinc-300">Safety planning and quality controls are built into each stage—not added at the end.</p></div></div><div className="divide-y divide-white/10 border-y border-white/10">{process.map(([number,title,copy])=><div key={number} className="grid gap-4 py-7 sm:grid-cols-[70px_180px_1fr]"><span className="font-serif text-3xl text-amber-400">{number}</span><h3 className="font-serif text-2xl">{title}</h3><p className="text-sm leading-6 text-zinc-400">{copy}</p></div>)}</div></div></section>
+
+    <section className="bg-[#f5f3ee] py-24 md:py-32"><div className="shell grid gap-14 lg:grid-cols-2"><Reveal><div className="relative aspect-[4/3] overflow-hidden"><Image src="/images/hero-construction.png" alt="Construction team reviewing architectural plans" fill className="object-cover" sizes="(max-width:1024px) 100vw, 50vw"/><div className="absolute bottom-0 left-0 max-w-xs bg-amber-400 p-6"><ShieldCheck size={30}/><p className="mt-4 font-serif text-2xl leading-tight">Quality lives in the details nobody sees later.</p></div></div></Reveal><Reveal delay={.1}><SectionHeading eyebrow="Materials & workmanship" title="Specified. Inspected. Recorded." copy="We align brands, grades and application methods before procurement, then verify critical work before it is covered up."/><div className="mt-8 space-y-5">{[["Structural control","Reinforcement, shuttering and pour-readiness checks."],["Material traceability","Approved specifications and delivery verification."],["Finishing discipline","Mockups, samples and room-by-room snag closure."]].map(([t,c])=><div key={t} className="border-l-2 border-amber-400 pl-5"><h3 className="font-bold">{t}</h3><p className="mt-1 text-sm text-zinc-600">{c}</p></div>)}</div></Reveal></div></section>
+
+    <section className="py-24 md:py-32"><div className="shell grid gap-14 lg:grid-cols-[.8fr_1.2fr]"><SectionHeading eyebrow="Client perspective" title="Trust is built through visibility." copy="Testimonials shown here are clearly illustrative until verified client feedback is added through the admin panel."/><div className="relative bg-zinc-950 p-8 text-white md:p-12"><Quote className="text-amber-400" size={42}/><blockquote className="mt-8 font-serif text-2xl leading-relaxed md:text-4xl">“Illustrative testimonial: the team made every decision understandable and kept progress visible throughout the build.”</blockquote><p className="mt-8 text-sm font-bold">Sample client <span className="font-normal text-zinc-500">· Replace before launch</span></p></div></div></section>
+
+    <section className="bg-zinc-950 py-24 text-white"><div className="shell"><SectionHeading light eyebrow="Frequently asked" title="Before you begin."/><div className="mt-10 grid gap-px bg-white/10 md:grid-cols-2">{faqs.map(([q,a])=><details key={q} className="group bg-zinc-950 p-6 open:bg-zinc-900"><summary className="cursor-pointer list-none pr-6 font-serif text-xl text-white">{q}</summary><p className="mt-4 text-sm leading-7 text-zinc-400">{a}</p></details>)}</div></div></section>
+
+    <section className="py-24 md:py-32"><div className="shell"><div className="flex items-end justify-between gap-4"><SectionHeading eyebrow="Field notes" title="Useful thinking for owners."/><Link href="/blog" className="hidden font-bold text-amber-600 sm:block">All insights →</Link></div><div className="mt-12 grid gap-8 md:grid-cols-3">{posts.map(p=><article key={p.slug} className="border-t-2 border-zinc-950 pt-5"><p className="text-[10px] font-bold uppercase tracking-[.18em] text-amber-600">{p.category} · {p.date}</p><h3 className="mt-4 font-serif text-2xl leading-tight"><Link href={`/blog/${p.slug}`}>{p.title}</Link></h3><p className="mt-4 text-sm leading-6 text-zinc-600">{p.excerpt}</p></article>)}</div></div></section>
+
+    <section id="quote" className="bg-[#f5f3ee] py-24 md:py-32"><div className="shell grid gap-14 lg:grid-cols-[.75fr_1.25fr]"><div><SectionHeading eyebrow="Start your project" title="Tell us what you’re planning." copy="Share a few details. The production setup stores inquiries securely in PostgreSQL and surfaces them in the admin dashboard."/><div className="mt-8 space-y-3 text-sm"><p className="flex gap-3"><Check className="text-amber-500" size={18}/>No-obligation project discussion</p><p className="flex gap-3"><Check className="text-amber-500" size={18}/>Clear next steps after the first call</p></div></div><div className="bg-white p-6 shadow-xl shadow-zinc-900/5 md:p-10"><InquiryForm/></div></div></section>
+  </>;
 }
+

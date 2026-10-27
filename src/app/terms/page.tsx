@@ -1,0 +1,2 @@
+export default function Terms(){return <article className="prose-page shell max-w-3xl pb-24 pt-40"><h1 className="font-serif text-5xl">Website terms</h1><p>This is placeholder legal content. Replace it with counsel-reviewed terms before production launch.</p><h2>Informational content</h2><p>Website content does not constitute a construction quotation or contractual commitment. Final scope, price and schedule require a written agreement.</p></article>}
+
