@@ -7,15 +7,15 @@ import { FloatingActions } from "@/components/floating-actions";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "Aarambh Buildworks | Construction Company in Ahmedabad", template: "%s | Aarambh Buildworks" },
-  description: "Premium residential, commercial, turnkey and renovation services in Ahmedabad, delivered with transparent planning and rigorous quality control.",
-  alternates: { canonical: "/" },
-  openGraph: { type: "website", locale: "en_IN", siteName: "Aarambh Buildworks", images: ["/images/hero-construction.png"] },
+  title: { default: "Rahul Construction | House Construction, Renovation & Sheds", template: "%s | Rahul Construction" },
+  description: "Rahul Construction builds new houses, renovates existing homes and constructs small and large custom-size sheds.",
+
+  openGraph: { type: "website", locale: "en_IN", siteName: "Rahul Construction", images: ["/images/house-site.webp"] },
   twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const schema = { "@context":"https://schema.org", "@type":["Organization","LocalBusiness"], name:"Aarambh Buildworks", url:siteUrl, telephone:"+91 79 4000 0000", email:"hello@example.com", address:{"@type":"PostalAddress", addressLocality:"Ahmedabad", addressRegion:"Gujarat", addressCountry:"IN"} };
-  return <html lang="en"><body><SiteHeader/><main>{children}</main><SiteFooter/><FloatingActions/><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}/></body></html>;
+  const schema = { "@context":"https://schema.org", "@type":["Organization","LocalBusiness"], name:"Rahul Construction", url:siteUrl, telephone:"+91 9825751758", email:"jayminchahun6667@gmail.com" };
+  return <html lang="en"><body><SiteHeader/><main className="public-main">{children}</main><SiteFooter/><FloatingActions/><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}/></body></html>;
 }
 

@@ -1,10 +1,4 @@
 import Link from "next/link";
-import { company } from "@/lib/content";
-
-export function Logo({ light = false }: { light?: boolean }) {
-  return <Link href="/" className="group flex items-center gap-3" aria-label={`${company.name} home`}>
-    <span className="relative grid size-10 place-items-center overflow-hidden bg-amber-400 font-black text-zinc-950 before:absolute before:-right-3 before:h-14 before:w-4 before:rotate-[28deg] before:bg-zinc-950/15">AB</span>
-    <span className={`text-[15px] font-bold uppercase leading-none tracking-[.16em] ${light ? "text-white" : "text-zinc-950"}`}>Aarambh<br/><span className="font-medium tracking-[.27em] text-amber-500">Buildworks</span></span>
-  </Link>;
+export function Logo({ light = true, onClick }: { light?: boolean; onClick?: () => void }) {
+  return <Link href="/" onClick={onClick} aria-label="Rahul Construction home" className="flex items-center gap-3"><svg className="brand-icon" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="5" fill="#ffb639"/><path d="m10 34 0-17 14-8 14 8v17l-14 8zM10 17l14 8 14-8M24 25v17m-8-21 14-8m-14 8v10" fill="none" stroke="#151515" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round"/></svg><span className={light ? "brand-word text-white" : "brand-word text-zinc-950"}>RAHUL<small>CONSTRUCTION</small></span></Link>;
 }
-

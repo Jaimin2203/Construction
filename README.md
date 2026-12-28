@@ -93,3 +93,11 @@ public/images/          Optimized project-owned visual assets
 
 The public UI currently uses realistic local placeholder content so it can build before a database is provisioned. The Prisma schema is the production content source of truth; the next content migration should replace `src/lib/content.ts` reads with published database queries after the production database is configured.
 
+
+### Enquiry and newsletter email
+
+For project enquiries, create or open your Formspree form and configure its email notification recipient as jayminchahun6667@gmail.com. Set FORMSPREE_FORM_ID to the last segment of the form endpoint (for example, xxxxxxxx from https://formspree.io/f/xxxxxxxx). Add it to the server environment or the ignored .env.local file for local development, then restart Next.js.
+
+When DATABASE_URL is configured, enquiries are also saved to the existing dashboard. If neither channel accepts the enquiry, the form offers a prefilled email draft.
+
+Newsletter signup requests use SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD and optional SMTP_FROM. Use port 465 for implicit TLS or 587 for STARTTLS.

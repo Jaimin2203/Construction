@@ -1,2 +1,13 @@
-export default function Privacy(){return <article className="prose-page shell max-w-3xl pb-24 pt-40"><h1 className="font-serif text-5xl">Privacy policy</h1><p>This placeholder policy describes the inquiry data collected by the website. Replace it with legal text appropriate to the operating company and jurisdiction before launch.</p><h2>Information collected</h2><p>Inquiry forms may collect contact details, project location, service requirements, budget, area, timeline and a message.</p><h2>Use and retention</h2><p>Information is used to respond to project inquiries and manage customer relationships. Access is restricted to authorized administrators.</p></article>}
+import type { Metadata } from "next";
 
+export const metadata: Metadata = { title: "Privacy Policy", alternates: { canonical: "/privacy" } };
+
+export default function Privacy() {
+  return <article className="prose-page shell max-w-3xl pb-24 pt-40">
+    <h1 className="section-title">Privacy policy</h1>
+    <p>This policy describes the information Rahul Construction receives through this website.</p>
+    <h2>Information you provide</h2><p>Project enquiries collect your name, email address, mobile number, project location and the details you choose to share about the work. Newsletter signup requests collect your email address.</p>
+    <h2>How we use it</h2><p>We use project enquiry information to respond to your request and discuss the project. Newsletter requests are sent to our team to process your signup. Formspree processes online project enquiries and sends them to our team. Enquiries may also be recorded in the project enquiry dashboard.</p>
+    <h2>Contact</h2><p>For a question about your information or to request an update or removal, email <a className="underline" href="mailto:jayminchahun6667@gmail.com">jayminchahun6667@gmail.com</a>.</p>
+  </article>;
+}
